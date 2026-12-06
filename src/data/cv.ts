@@ -96,7 +96,7 @@ export const experience: Experience[] = [
     end: "2023-05",
     product: "Paddy Power iOS app",
     summary:
-      "The Paddy Power sports betting app, part of Flutter Entertainment. I worked on native iOS features with Swift and SwiftUI at Blip.pt, Flutter's Porto engineering hub, in a cross-functional Scrum team.",
+      "The Paddy Power sports betting app, part of Flutter Entertainment. I worked on native iOS features with Swift and SwiftUI at Blip.pt, Flutter Entertainment's Porto engineering hub, in a cross-functional Scrum team.",
     highlights: [],
     tech: ["Swift", "SwiftUI"],
   },
