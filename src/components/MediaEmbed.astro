@@ -1,0 +1,66 @@
+---
+import type { Media } from "../data/cv";
+
+interface Props {
+  media: Media;
+}
+
+const { media } = Astro.props;
+
+const embedUrl = (() => {
+  if (media.type !== "video") return null;
+
+  const youtube = media.src.match(
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/,
+  );
+  if (youtube) {
+    return `https://www.youtube-nocookie.com/embed/${youtube[1]}`;
+  }
+
+  const vimeo = media.src.match(/vimeo\.com\/(\d+)/);
+  if (vimeo) {
+    return `https://player.vimeo.com/video/${vimeo[1]}`;
+  }
+
+  return null;
+})();
+---
+
+{
+  embedUrl && (
+    <div class="mt-5 aspect-video overflow-hidden rounded-xl border border-border bg-black">
+      <iframe
+        src={embedUrl}
+        title={media.title}
+        class="h-full w-full"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      />
+    </div>
+  )
+}
+
+{
+  !embedUrl && media.type === "image" && (
+    <img
+      src={media.src}
+      alt={media.title}
+      loading="lazy"
+      class="mt-5 w-full rounded-xl border border-border"
+    />
+  )
+}
+
+{
+  !embedUrl && media.type === "video" && (
+    <video
+      controls
+      preload="metadata"
+      poster={media.poster}
+      class="mt-5 w-full rounded-xl border border-border"
+    >
+      <source src={media.src} />
+    </video>
+  )
+}

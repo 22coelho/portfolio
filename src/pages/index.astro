@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import ExperienceSection from "../components/ExperienceSection.astro";
+import EducationSection from "../components/EducationSection.astro";
+import ProjectsSection from "../components/ProjectsSection.astro";
+
+const description =
+  "Software engineer based in Porto, with experience building native products across automotive, telecom, sports betting, and hospitality.";
+---
+
+<BaseLayout title="Tiago Coelho — Software Engineer" description={description}>
+  <main id="main">
+    <Hero />
+    <ExperienceSection />
+    <EducationSection />
+    <ProjectsSection />
+  </main>
+</BaseLayout>

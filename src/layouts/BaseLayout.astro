@@ -1,0 +1,108 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Tiago Coelho",
+  jobTitle: "Software Engineer",
+  description,
+  url: canonical.href,
+  sameAs: [
+    "https://www.linkedin.com/in/tiago-coelho22/",
+    "https://github.com/22coelho",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Porto",
+    addressCountry: "PT",
+  },
+  worksFor: {
+    "@type": "Organization",
+    name: "Critical TechWorks",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "ESTG — Polytechnic Institute of Porto",
+  },
+  knowsAbout: [
+    "Software Engineering",
+    "Android",
+    "iOS",
+    "Kotlin",
+    "Swift",
+    "Unity",
+    "C#",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Tiago Coelho" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="me" href="https://github.com/22coelho" />
+    <link rel="me" href="https://www.linkedin.com/in/tiago-coelho22/" />
+    <meta name="theme-color" content="#080c0b" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Tiago Coelho" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem("theme");
+          document.documentElement.dataset.theme =
+            stored === "light" ? "light" : "dark";
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+        }
+
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            document.documentElement.dataset.theme === "light"
+              ? "#f7f8f7"
+              : "#080c0b",
+          );
+        }
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body class="min-h-screen">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-text focus:shadow-lg"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
+</html>

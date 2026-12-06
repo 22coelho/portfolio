@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #080c0b;
+  --surface: #0d1412;
+  --text: #e7ece9;
+  --muted: #94a39d;
+  --border: #1e2a26;
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f8f7;
+  --surface: #ffffff;
+  --text: #101815;
+  --muted: #55635d;
+  --border: #dce4e0;
+  --accent: #0f766e;
+  --accent-strong: #0d9488;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      55% 45% at 50% 0%,
+      color-mix(in oklab, var(--accent) 10%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 35% at 95% 15%,
+      color-mix(in oklab, var(--accent) 5%, transparent),
+      transparent 70%
+    );
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+[data-theme-toggle] [data-icon="sun"] {
+  display: none;
+}
+
+[data-theme-toggle] [data-icon="moon"] {
+  display: block;
+}
+
+[data-theme="dark"] [data-theme-toggle] [data-icon="sun"] {
+  display: block;
+}
+
+[data-theme="dark"] [data-theme-toggle] [data-icon="moon"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

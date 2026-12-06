@@ -1,0 +1,32 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border py-10">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-5 px-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p>© {year} Tiago Coelho</p>
+
+    <div class="flex flex-wrap items-center gap-5">
+      <a
+        href="https://www.linkedin.com/in/tiago-coelho22/"
+        target="_blank"
+        rel="noreferrer"
+        class="transition hover:text-text"
+      >
+        LinkedIn
+      </a>
+      <a
+        href="https://github.com/22coelho"
+        target="_blank"
+        rel="noreferrer"
+        class="transition hover:text-text"
+      >
+        GitHub
+      </a>
+      <a href="#about" class="transition hover:text-text">Back to top ↑</a>
+      <span class="text-xs text-muted">Built with Astro</span>
+    </div>
+  </div>
+</footer>

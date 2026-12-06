@@ -1,0 +1,95 @@
+---
+import { experience, formatMonth } from "../data/cv";
+import SectionHeading from "./SectionHeading.astro";
+import TechTag from "./TechTag.astro";
+import MediaEmbed from "./MediaEmbed.astro";
+---
+
+<section
+  id="experience"
+  class="scroll-mt-28 border-t border-border py-20 sm:py-28"
+>
+  <div class="mx-auto max-w-6xl px-6">
+    <SectionHeading
+      index="01"
+      eyebrow="Experience"
+      title="Where I've worked"
+      description="Product teams, native apps, and the things I helped ship."
+    />
+
+    <div class="relative">
+      <div
+        class="absolute inset-y-2 left-0 w-px bg-border"
+        aria-hidden="true"
+      >
+      </div>
+
+      <ol class="space-y-12">
+        {
+          experience.map((job) => (
+            <li class="relative pl-7 sm:pl-9">
+              <span
+                class="absolute top-2 left-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-accent bg-bg"
+                aria-hidden="true"
+              />
+
+              <div class="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <div>
+                  <h3 class="text-lg font-semibold tracking-tight sm:text-xl">
+                    {job.company}
+                  </h3>
+                  <p class="mt-0.5 text-sm font-medium text-accent">
+                    {job.role}
+                  </p>
+                </div>
+                <p class="shrink-0 font-mono text-xs text-muted">
+                  <time datetime={job.start}>{formatMonth(job.start)}</time>
+                  <span aria-hidden="true"> — </span>
+                  {job.end ? (
+                    <time datetime={job.end}>{formatMonth(job.end)}</time>
+                  ) : (
+                    <span>Present</span>
+                  )}
+                </p>
+              </div>
+
+              <div class="mt-4 rounded-xl border border-border/80 bg-surface/40 p-4 sm:p-5">
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                  Product
+                </p>
+                <p class="mt-1.5 text-sm font-medium text-text">
+                  {job.product}
+                </p>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  {job.summary}
+                </p>
+              </div>
+
+              {job.highlights.length > 0 && (
+                <ul class="mt-4 space-y-2.5">
+                  {job.highlights.map((highlight) => (
+                    <li class="flex gap-3 text-sm leading-relaxed text-muted">
+                      <span
+                        class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                        aria-hidden="true"
+                      />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                {job.tech.map((tech) => (
+                  <TechTag label={tech} />
+                ))}
+              </div>
+
+              {job.media && <MediaEmbed media={job.media} />}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
