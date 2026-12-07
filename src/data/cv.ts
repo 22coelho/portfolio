@@ -27,13 +27,13 @@ export type Project = {
 
 export const profile = {
   name: "Tiago Coelho",
-  role: "Software Engineer",
+  role: "Android Software Engineer",
   location: "Porto, Portugal",
   intro: [
     "Software engineer based in Porto. I've worked in cross-functional Scrum teams on native products across automotive, telecom, sports betting, and hospitality — from BMW Group's connected-car software to a parental-controls platform used by tier-1 carriers and a global sports betting product.",
   ],
   current: {
-    role: "Software Engineer",
+    role: "Android Software Engineer",
     company: "Critical TechWorks · BMW Group",
     location: "Porto, Portugal",
   },
@@ -115,7 +115,7 @@ export const education = {
   degree: {
     title: "BSc in Informatics Engineering",
     institution: "ESTG — Polytechnic Institute of Porto",
-    years: "2019 — 2022",
+    years: "2019 – 2022",
   },
   certifications: [
     {
@@ -156,5 +156,5 @@ export function formatMonth(iso: string): string {
 }
 
 export function formatRange(start: string, end: string | null): string {
-  return `${formatMonth(start)} — ${end ? formatMonth(end) : "Present"}`;
+  return `${formatMonth(start)} – ${end ? formatMonth(end) : "Present"}`;
 }

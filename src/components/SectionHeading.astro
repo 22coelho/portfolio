@@ -13,16 +13,20 @@ const { index, eyebrow, title, description } = Astro.props;
   class="mb-10 flex flex-col gap-4 sm:mb-12 lg:flex-row lg:items-end lg:justify-between"
 >
   <div>
-    <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
+    <p
+      aria-hidden="true"
+      class="font-mono text-[11px] uppercase tracking-[0.25em] text-accent"
+    >
       {index} / {eyebrow}
     </p>
-    {
-      title && (
-        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          {title}
-        </h2>
-      )
-    }
+    <h2
+      class:list={[
+        "font-semibold tracking-tight",
+        title ? "mt-3 text-3xl sm:text-4xl" : "sr-only",
+      ]}
+    >
+      {title ?? eyebrow}
+    </h2>
   </div>
   {
     description && (

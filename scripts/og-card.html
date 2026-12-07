@@ -1,0 +1,144 @@
+<!doctype html>
+<!--
+  Source for public/og.png (1200×630 social preview card).
+
+  Regenerate with: npm run og
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+          format("woff2-variations");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+          format("woff2-variations");
+        font-weight: 100 800;
+      }
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+      }
+      body {
+        background: #080c0b;
+        color: #e7ece9;
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+        overflow: hidden;
+      }
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            55% 45% at 50% 0%,
+            rgba(45, 212, 191, 0.12),
+            transparent 70%
+          ),
+          radial-gradient(
+            30% 35% at 95% 15%,
+            rgba(45, 212, 191, 0.06),
+            transparent 70%
+          );
+      }
+      .frame {
+        position: relative;
+        height: calc(630px - 48px);
+        margin: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 76px 84px 64px;
+        border: 1px solid rgba(30, 42, 38, 0.9);
+        border-radius: 18px;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 15px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #2dd4bf;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 44px;
+        height: 1px;
+        background: #2dd4bf;
+      }
+      h1 {
+        margin-top: 26px;
+        font-size: 104px;
+        line-height: 0.95;
+        font-weight: 600;
+        letter-spacing: -0.05em;
+      }
+      h1 span {
+        color: #2dd4bf;
+      }
+      .proof {
+        margin-top: 26px;
+        max-width: 720px;
+        font-size: 26px;
+        line-height: 1.45;
+        color: #94a39d;
+        text-wrap: pretty;
+      }
+      .stack {
+        margin-bottom: 26px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        letter-spacing: 0.18em;
+        color: #2dd4bf;
+      }
+      .meta {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding-top: 22px;
+        border-top: 1px solid rgba(30, 42, 38, 0.9);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        color: #94a39d;
+      }
+      .meta strong {
+        font-weight: 500;
+        color: #e7ece9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div>
+        <p class="eyebrow">Android Software Engineer</p>
+        <h1>Tiago Coelho<span>.</span></h1>
+        <p class="proof">
+          Native products for BMW Group, Paddy Power, and a parental-controls
+          platform used by tier&#8209;1 carriers.
+        </p>
+      </div>
+      <div>
+        <div class="stack">Kotlin · Swift · C# · Unity</div>
+        <div class="meta">
+          <span><strong>Porto, Portugal</strong></span>
+          <span>22coelho.github.io/portfolio</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -39,7 +39,7 @@ import MediaEmbed from "./MediaEmbed.astro";
                 </div>
                 <p class="shrink-0 font-mono text-xs text-muted">
                   <time datetime={job.start}>{formatMonth(job.start)}</time>
-                  <span aria-hidden="true"> — </span>
+                  <span aria-hidden="true"> – </span>
                   {job.end ? (
                     <time datetime={job.end}>{formatMonth(job.end)}</time>
                   ) : (
@@ -48,39 +48,41 @@ import MediaEmbed from "./MediaEmbed.astro";
                 </p>
               </div>
 
-              <div class="mt-4 rounded-xl border border-border/80 bg-surface/40 p-4 sm:p-5">
-                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                  Product
-                </p>
-                <p class="mt-1.5 text-sm font-medium text-text">
-                  {job.product}
-                </p>
-                <p class="mt-2 text-sm leading-relaxed text-muted">
-                  {job.summary}
-                </p>
-              </div>
+              <div class="max-w-[65ch]">
+                <div class="mt-4 rounded-xl border border-border/80 bg-surface/40 p-4 sm:p-5">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                    Product
+                  </p>
+                  <p class="mt-1.5 text-sm font-medium text-text">
+                    {job.product}
+                  </p>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">
+                    {job.summary}
+                  </p>
+                </div>
 
-              {job.highlights.length > 0 && (
-                <ul class="mt-4 space-y-2.5">
-                  {job.highlights.map((highlight) => (
-                    <li class="flex gap-3 text-sm leading-relaxed text-muted">
-                      <span
-                        class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
-                        aria-hidden="true"
-                      />
-                      <span>{highlight}</span>
-                    </li>
+                {job.highlights.length > 0 && (
+                  <ul class="mt-4 space-y-2.5">
+                    {job.highlights.map((highlight) => (
+                      <li class="flex gap-3 text-sm leading-relaxed text-muted">
+                        <span
+                          class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                          aria-hidden="true"
+                        />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {job.tech.map((tech) => (
+                    <TechTag label={tech} />
                   ))}
-                </ul>
-              )}
+                </div>
 
-              <div class="mt-5 flex flex-wrap gap-2">
-                {job.tech.map((tech) => (
-                  <TechTag label={tech} />
-                ))}
+                {job.media && <MediaEmbed media={job.media} />}
               </div>
-
-              {job.media && <MediaEmbed media={job.media} />}
             </li>
           ))
         }
