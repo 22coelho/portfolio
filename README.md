@@ -1,9 +1,5 @@
 # Tiago Coelho — CV site
 
-Live at [22coelho.github.io](https://22coelho.github.io/).
-
-A single-page CV built with Astro and Tailwind CSS. No backend, no trackers.
-
 ## Local development
 
 ```sh
