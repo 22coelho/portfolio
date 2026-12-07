@@ -30,13 +30,11 @@ export const profile = {
   role: "Software Engineer",
   location: "Porto, Portugal",
   intro: [
-    "I'm Tiago, a software engineer based in Porto. I've worked in cross-functional Scrum teams on native products across automotive, telecom, sports betting, and hospitality — from BMW Group's connected-car software to a parental-controls platform used by tier-1 carriers and a global sports betting product.",
-    "Outside work, I build games and side projects to keep learning across platforms.",
+    "Software engineer based in Porto. I've worked in cross-functional Scrum teams on native products across automotive, telecom, sports betting, and hospitality — from BMW Group's connected-car software to a parental-controls platform used by tier-1 carriers and a global sports betting product.",
   ],
   current: {
     role: "Software Engineer",
     company: "Critical TechWorks · BMW Group",
-    focus: "Native mobile · Product engineering · Games & side projects",
     location: "Porto, Portugal",
   },
   links: [
