@@ -12,6 +12,7 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const person = {
   "@context": "https://schema.org",
@@ -58,7 +59,11 @@ const person = {
     <meta name="description" content={description} />
     <meta name="author" content="Tiago Coelho" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href={`${base}/favicon.svg`}
+      type="image/svg+xml"
+    />
     <link rel="me" href="https://github.com/22coelho" />
     <link rel="me" href="https://www.linkedin.com/in/tiago-coelho22/" />
     <meta name="theme-color" content="#080c0b" />

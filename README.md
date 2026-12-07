@@ -33,7 +33,11 @@ local image, or a local video. Entries with no media render nothing.
 
 Pushes to `main` deploy to GitHub Pages through
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The repository is
-`22coelho/22coelho.github.io`, and Pages is configured to use GitHub Actions.
+`22coelho/portfolio`, and Pages is configured to use GitHub Actions.
+
+The site is served as a project site at
+[`22coelho.github.io/portfolio`](https://22coelho.github.io/portfolio/), which is
+why `base` is set to `/portfolio` in `astro.config.mjs`.
 
 ## Domain notes
 

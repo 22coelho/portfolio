@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://22coelho.github.io/sitemap-index.xml
+Sitemap: https://22coelho.github.io/portfolio/sitemap-index.xml
