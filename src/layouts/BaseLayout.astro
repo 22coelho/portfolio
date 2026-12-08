@@ -54,7 +54,7 @@ const person = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -69,7 +69,7 @@ const person = {
     />
     <link rel="me" href="https://github.com/22coelho" />
     <link rel="me" href="https://www.linkedin.com/in/tiago-coelho22/" />
-    <meta name="theme-color" content="#080c0b" />
+    <meta name="theme-color" content="#f4ecdf" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -91,9 +91,9 @@ const person = {
         try {
           const stored = localStorage.getItem("theme");
           document.documentElement.dataset.theme =
-            stored === "light" ? "light" : "dark";
+            stored === "dark" ? "dark" : "light";
         } catch {
-          document.documentElement.dataset.theme = "dark";
+          document.documentElement.dataset.theme = "light";
         }
 
         const meta = document.querySelector('meta[name="theme-color"]');
@@ -101,8 +101,8 @@ const person = {
           meta.setAttribute(
             "content",
             document.documentElement.dataset.theme === "light"
-              ? "#f7f8f7"
-              : "#080c0b",
+              ? "#f4ecdf"
+              : "#16100b",
           );
         }
       })();
