@@ -54,7 +54,7 @@ const person = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -70,6 +70,13 @@ const person = {
     <link rel="me" href="https://github.com/22coelho" />
     <link rel="me" href="https://www.linkedin.com/in/tiago-coelho22/" />
     <meta name="theme-color" content="#f4ecdf" />
+    <noscript>
+      <style>
+        [data-theme-toggle] {
+          display: none;
+        }
+      </style>
+    </noscript>
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -88,23 +95,49 @@ const person = {
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <script is:inline>
       (() => {
-        try {
-          const stored = localStorage.getItem("theme");
-          document.documentElement.dataset.theme =
-            stored === "dark" ? "dark" : "light";
-        } catch {
-          document.documentElement.dataset.theme = "light";
+        const root = document.documentElement;
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        const meta = document.querySelector('meta[name="theme-color"]');
+
+        const readChoice = () => {
+          try {
+            const stored = localStorage.getItem("theme");
+            return stored === "light" || stored === "dark" ? stored : null;
+          } catch {
+            return null;
+          }
+        };
+
+        const apply = (theme) => {
+          root.dataset.theme = theme;
+          if (meta) {
+            meta.setAttribute(
+              "content",
+              theme === "dark" ? "#16100b" : "#f4ecdf",
+            );
+          }
+        };
+
+        const followSystem = () => {
+          apply(media.matches ? "dark" : "light");
+          document
+            .querySelector("[data-theme-toggle]")
+            ?.setAttribute(
+              "aria-label",
+              media.matches ? "Switch to light theme" : "Switch to dark theme",
+            );
+        };
+
+        const choice = readChoice();
+        if (choice) {
+          apply(choice);
+        } else {
+          followSystem();
         }
 
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) {
-          meta.setAttribute(
-            "content",
-            document.documentElement.dataset.theme === "light"
-              ? "#f4ecdf"
-              : "#16100b",
-          );
-        }
+        media.addEventListener("change", () => {
+          if (!readChoice()) followSystem();
+        });
       })();
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />

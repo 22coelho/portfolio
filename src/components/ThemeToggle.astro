@@ -36,12 +36,20 @@
 <script>
   const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
   const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
 
   if (button) {
     const meta = document.querySelector('meta[name="theme-color"]');
 
+    const current = () =>
+      root.dataset.theme === "light" || root.dataset.theme === "dark"
+        ? root.dataset.theme
+        : media.matches
+          ? "dark"
+          : "light";
+
     const update = () => {
-      const isDark = root.dataset.theme !== "light";
+      const isDark = current() === "dark";
       button.setAttribute(
         "aria-label",
         isDark ? "Switch to light theme" : "Switch to dark theme",
@@ -54,7 +62,7 @@
     update();
 
     button.addEventListener("click", () => {
-      const next = root.dataset.theme === "light" ? "dark" : "light";
+      const next = current() === "light" ? "dark" : "light";
       root.dataset.theme = next;
       try {
         localStorage.setItem("theme", next);
