@@ -7,8 +7,10 @@ optional highlights, tech tags, and optional demo media.
 
 ## Product
 
-The software an experience entry helped build. The product is what the team
-shipped; the role is what Tiago did on it.
+A piece of software an experience entry helped build. An entry may cover more
+than one product (for example, two features worked on at the same employer);
+each has a name, summary, optional highlights, and tech tags. The product is
+what the team shipped; the role is what Tiago did on it.
 
 ## Highlight
 

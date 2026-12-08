@@ -48,38 +48,40 @@ import MediaEmbed from "./MediaEmbed.astro";
                 </p>
               </div>
 
-              <div class="max-w-[65ch]">
-                <div class="mt-4 rounded-xl border border-border/80 bg-surface/40 p-4 sm:p-5">
-                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                    Product
-                  </p>
-                  <p class="mt-1.5 text-sm font-medium text-text">
-                    {job.product}
-                  </p>
-                  <p class="mt-2 text-sm leading-relaxed text-muted">
-                    {job.summary}
-                  </p>
-                </div>
+              <div class="max-w-[65ch] space-y-4">
+                {job.products.map((product) => (
+                  <div class="rounded-xl border border-border/80 bg-surface/40 p-4 sm:p-5">
+                    <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                      Product
+                    </p>
+                    <p class="mt-1.5 text-sm font-medium text-text">
+                      {product.name}
+                    </p>
+                    <p class="mt-2 text-sm leading-relaxed text-muted">
+                      {product.summary}
+                    </p>
 
-                {job.highlights.length > 0 && (
-                  <ul class="mt-4 space-y-2.5">
-                    {job.highlights.map((highlight) => (
-                      <li class="flex gap-3 text-sm leading-relaxed text-muted">
-                        <span
-                          class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
-                          aria-hidden="true"
-                        />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                    {product.highlights.length > 0 && (
+                      <ul class="mt-4 space-y-2.5">
+                        {product.highlights.map((highlight) => (
+                          <li class="flex gap-3 text-sm leading-relaxed text-muted">
+                            <span
+                              class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                              aria-hidden="true"
+                            />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
-                <div class="mt-5 flex flex-wrap gap-2">
-                  {job.tech.map((tech) => (
-                    <TechTag label={tech} />
-                  ))}
-                </div>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                      {product.tech.map((tech) => (
+                        <TechTag label={tech} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
 
                 {job.media && <MediaEmbed media={job.media} />}
               </div>
