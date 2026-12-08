@@ -31,15 +31,18 @@ export type Project = {
 
 export const profile = {
   name: "Tiago Coelho",
-  role: "Android Software Engineer",
+  role: "Mobile Software Engineer",
+  platforms: "Android & iOS",
   location: "Porto, Portugal",
   intro: [
-    "Software engineer based in Porto. I've worked in cross-functional SCRUM teams on native products across automotive, telecom, sports betting, and hospitality — from BMW Group's connected-car software to a parental-controls platform used by tier-1 carriers and a global sports betting product.",
+    "I build native mobile products for cars, carriers, and sportsbooks — currently Android at Critical TechWorks, working on BMW Group's connected-car features.",
+    "Before that I spent two years on iOS in cross-functional Scrum teams: a parental-controls platform used by tier-1 carriers, and Flutter Entertainment's Paddy Power sports betting app.",
   ],
   current: {
     role: "Android Software Engineer",
     company: "Critical TechWorks · BMW Group",
     location: "Porto, Portugal",
+    start: "2024-11",
   },
   links: [
     {
@@ -65,14 +68,14 @@ export const experience: Experience[] = [
         summary:
           "Routines is a feature of BMW Group's IPA (Intelligent Personal Assistant) that lets drivers automate combinations of vehicle functions for recurring situations.",
         highlights: [],
-        tech: ["Kotlin"],
+        tech: ["Kotlin", "Compose"],
       },
       {
         name: "Automated Window",
         summary:
           "Automated Window, also known as Smart Window Opener, is a BMW ConnectedDrive Intelligent Function that opens the driver's window automatically near saved points of interest.",
         highlights: [],
-        tech: ["Kotlin"],
+        tech: ["Kotlin", "Compose"],
       },
     ],
   },
@@ -86,22 +89,11 @@ export const experience: Experience[] = [
         name: "SafePath",
         summary:
           "A white-label location and parental-controls platform that mobile carriers brand and offer to their customers. I worked on the iOS app in one of the product's main cross-functional feature teams, alongside backend and Android engineers.",
-        highlights: [
-          "Built iOS features with Swift, UIKit, and SwiftUI for a white-label app deployed by tier-1 and tier-2 carriers.",
-          "Implemented asynchronous flows using async/await, closures, and delegates.",
-          "Worked with Firebase, Jenkins/Bamboo, Bitbucket, Jira, and Confluence in a Scrum team.",
-        ],
+        highlights: [],
         tech: [
           "Swift",
           "UIKit",
           "SwiftUI",
-          "Firebase",
-          "Jenkins",
-          "Bamboo",
-          "Bitbucket",
-          "Jira",
-          "Confluence",
-          "Scrum",
         ],
       },
     ],

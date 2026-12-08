@@ -101,6 +101,73 @@ body::before {
   display: none;
 }
 
+/* Print / Save as PDF: flatten to ink on paper and keep entries intact. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #111111;
+    --muted: #3f3f3f;
+    --border: #d4d4d4;
+    --accent: #8a3f16;
+    --accent-strong: #6d300f;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  main > section {
+    border-top: 0;
+    padding-block: 1rem;
+  }
+
+  main > section:first-child {
+    padding-top: 0;
+  }
+
+  main ol > li {
+    padding-block: 0.5rem;
+  }
+
+  h1 {
+    font-size: 2.5rem !important;
+    line-height: 1.05;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 2;
+    widows: 2;
+  }
+
+  main li,
+  main .rounded-xl,
+  main .rounded-2xl,
+  main .rounded-3xl {
+    break-inside: avoid;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

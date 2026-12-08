@@ -15,51 +15,59 @@ import TechTag from "./TechTag.astro";
             href={project.url}
             target="_blank"
             rel="noreferrer"
-            class="group relative block overflow-hidden rounded-2xl border border-border bg-surface/40 p-6 transition hover:border-accent/40 hover:bg-surface/60 sm:p-8"
+            class="group relative block overflow-hidden rounded-2xl border border-border bg-surface/40 p-6 transition hover:border-accent/40 hover:bg-surface/60 focus-visible:border-accent/40 focus-visible:bg-surface/60 sm:p-8"
           >
             <div
-              class="absolute inset-x-0 top-0 h-px bg-accent/60 opacity-0 transition group-hover:opacity-100"
+              class="absolute inset-x-0 top-0 h-px bg-accent/60 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"
               aria-hidden="true"
             />
 
-            <div class="flex items-start justify-between gap-6">
+            <span
+              class="absolute top-6 right-6 flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition group-hover:border-accent/40 group-hover:text-accent group-focus-visible:border-accent/40 group-focus-visible:text-accent sm:top-8 sm:right-8"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-4 w-4"
+              >
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </span>
+
+            <div
+              class="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14"
+            >
               <div>
-                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">
                   {project.label}
                 </p>
                 <h3 class="mt-2 text-2xl font-semibold tracking-tight">
                   {project.name}
                 </h3>
+                <span class="sr-only">(opens in a new tab)</span>
+
+                <p class="mt-4 font-mono text-xs text-muted transition group-hover:text-accent group-focus-visible:text-accent">
+                  {project.url.replace(/^https?:\/\//, "")}
+                </p>
               </div>
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-muted transition group-hover:border-accent/40 group-hover:text-accent">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M7 7h10v10"></path>
-                </svg>
-              </span>
+
+              <div class="lg:pr-16">
+                <p class="max-w-[30rem] text-sm leading-relaxed text-muted">
+                  {project.description}
+                </p>
+
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {project.tech.map((tech) => (
+                    <TechTag label={tech} />
+                  ))}
+                </div>
+              </div>
             </div>
-
-            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-              {project.description}
-            </p>
-
-            <div class="mt-6 flex flex-wrap gap-2">
-              {project.tech.map((tech) => (
-                <TechTag label={tech} />
-              ))}
-            </div>
-
-            <p class="mt-6 font-mono text-xs text-muted transition group-hover:text-accent">
-              {project.url.replace(/^https?:\/\//, "")}
-            </p>
           </a>
         ))
       }

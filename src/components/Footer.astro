@@ -2,7 +2,7 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-border py-10">
+<footer class="border-t border-border py-10 print:hidden">
   <div
     class="mx-auto flex max-w-6xl flex-col gap-5 px-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
   >
@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
         rel="noreferrer"
         class="py-1 transition hover:text-text"
       >
-        LinkedIn
+        LinkedIn<span class="sr-only"> (opens in a new tab)</span>
       </a>
       <a
         href="https://github.com/22coelho"
@@ -23,12 +23,18 @@ const year = new Date().getFullYear();
         rel="noreferrer"
         class="py-1 transition hover:text-text"
       >
-        GitHub
+        GitHub<span class="sr-only"> (opens in a new tab)</span>
       </a>
-      <a href="#about" class="py-1 transition hover:text-text"
-        >Back to top ↑</a
+      <a href="#about" class="py-1 transition hover:text-text">
+        Back to top ↑
+      </a>
+      <button
+        type="button"
+        data-print
+        class="py-1 text-left transition hover:text-text"
       >
-      <span class="text-xs text-muted">Built with Astro</span>
+        Save as PDF
+      </button>
     </div>
   </div>
 </footer>
