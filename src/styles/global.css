@@ -47,6 +47,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Avoid single-word last lines in prose. */
+p,
+li {
+  text-wrap: pretty;
+}
+
 body::before {
   content: "";
   position: fixed;

@@ -26,6 +26,9 @@ from the components in `src/components/`.
 - `education` — degree and certifications.
 - `projects` — personal projects.
 
+Palette, typography, layout, and motion decisions are documented in
+[`DESIGN.md`](DESIGN.md).
+
 Media is optional. Set `media` on an experience entry to a YouTube/Vimeo URL, a
 local image, or a local video. Entries with no media render nothing.
 
