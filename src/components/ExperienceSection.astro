@@ -61,13 +61,7 @@ const jobs = experience.map((job) => ({
                           }
                         : {})}
                     >
-                      <div
-                        class:list={[
-                          "flex flex-col gap-4",
-                          job.single &&
-                            "lg:flex-row lg:items-start lg:justify-between lg:gap-8",
-                        ]}
-                      >
+                      <div class="flex flex-col gap-4">
                         <div class="min-w-0">
                           <p class="flex items-start gap-1.5 text-sm font-medium text-text">
                             <span>{product.name}</span>
@@ -110,13 +104,7 @@ const jobs = experience.map((job) => ({
                           )}
                         </div>
 
-                        <div
-                          class:list={[
-                            "flex flex-wrap gap-2",
-                            job.single &&
-                              "lg:max-w-[9rem] lg:shrink-0 lg:justify-end",
-                          ]}
-                        >
+                        <div class="flex flex-wrap gap-2">
                           {product.tech.map((tech) => (
                             <TechTag label={tech} />
                           ))}
