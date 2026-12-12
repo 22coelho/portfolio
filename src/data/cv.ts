@@ -24,7 +24,6 @@ export type Experience = {
 
 export type Project = {
   name: string;
-  label: string;
   description: string;
   tech: string[];
   url: string;
@@ -32,8 +31,7 @@ export type Project = {
 
 export const profile = {
   name: "Tiago Coelho",
-  role: "Mobile Software Engineer",
-  platforms: "Android & iOS",
+  role: "Software Engineer",
   location: "Porto, Portugal",
   intro: [
     "I build native mobile products for cars, carriers, and sportsbooks — currently Android at Critical TechWorks, working on BMW Group's connected-car features.",
@@ -148,7 +146,6 @@ export const education = {
 export const projects: Project[] = [
   {
     name: "Boss Audio",
-    label: "Personal project",
     description:
       "Menu-bar macOS mixer in Swift and SwiftUI that gives every app its own volume and mute, built on Core Audio process taps — no driver or virtual output device — with live level meters and a tested real-time DSP path.",
     tech: ["Swift", "SwiftUI", "Core Audio"],
@@ -156,7 +153,6 @@ export const projects: Project[] = [
   },
   {
     name: "Unbounded",
-    label: "Personal project",
     description:
       "Solo-built arcade circuit racer in Unity 6 and C#, with a handbrake drift mechanic, automated scene generation, and EditMode/PlayMode test suites.",
     tech: ["Unity", "C#"],

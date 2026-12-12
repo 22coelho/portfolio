@@ -14,11 +14,11 @@
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f4ecdf, #16100b);
-  --surface: light-dark(#fcf7ee, #20170f);
-  --text: light-dark(#1d1610, #f2e7d5);
-  --muted: light-dark(#6b5948, #c2ae94);
-  --border: light-dark(#e5d6bf, #35271b);
+  --bg: light-dark(#ece9e1, #131210);
+  --surface: light-dark(#f8f6f0, #1c1b18);
+  --text: light-dark(#1b1a17, #f0eee8);
+  --muted: light-dark(#5e5a52, #b8b3a8);
+  --border: light-dark(#dad5cb, #302e28);
   --accent: light-dark(#9c4f23, #e4a96a);
   --accent-strong: light-dark(#7d3d18, #cf8a45);
 }

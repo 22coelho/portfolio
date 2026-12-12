@@ -2,14 +2,15 @@
 
 ## Visual direction
 
-Warm paper and espresso ink with a rust accent. The page should read like a
-well-set CV on good stock: quiet surfaces, strong typography, one warm accent
-used sparingly for links, active states, and metadata.
+Deeper greige paper and near-black ink with a rust accent. The page should read
+like a well-set CV on good stock: quiet surfaces, strong typography, one warm
+accent used sparingly for links, active states, and metadata.
 
-The cream background is a deliberate identity choice, not a default. It is
-paired with an espresso dark theme and a rust accent rather than the usual
-white/gray or near-black/purple developer-portfolio palette. New surfaces
-should stay within this family instead of introducing a second accent hue.
+The greige background is a deliberate identity choice, not a default cream. It
+is a desaturated, slightly heavier paper stock, paired with a near-black
+neutral dark theme and a rust accent rather than the usual white/gray or
+near-black/purple developer-portfolio palette. New surfaces should stay within
+this family instead of introducing a second accent hue.
 
 ## Palette
 
@@ -17,11 +18,11 @@ Tokens live in `src/styles/global.css` and switch with `light-dark()`.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--bg` | `#f4ecdf` | `#16100b` | Page background |
-| `--surface` | `#fcf7ee` | `#20170f` | Cards, pills, raised areas |
-| `--text` | `#1d1610` | `#f2e7d5` | Headings and primary copy |
-| `--muted` | `#6b5948` | `#c2ae94` | Body copy, metadata |
-| `--border` | `#e5d6bf` | `#35271b` | Dividers and card borders |
+| `--bg` | `#ece9e1` | `#131210` | Page background |
+| `--surface` | `#f8f6f0` | `#1c1b18` | Cards, pills, raised areas |
+| `--text` | `#1b1a17` | `#f0eee8` | Headings and primary copy |
+| `--muted` | `#5e5a52` | `#b8b3a8` | Body copy, metadata |
+| `--border` | `#dad5cb` | `#302e28` | Dividers and card borders |
 | `--accent` | `#9c4f23` | `#e4a96a` | Links, active nav, eyebrows |
 | `--accent-strong` | `#7d3d18` | `#cf8a45` | Hover state for accent buttons |
 
