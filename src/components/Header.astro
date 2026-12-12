@@ -33,13 +33,6 @@ const links = [
     </nav>
 
     <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-      <a
-        href="#contact"
-        data-nav-link
-        class="hidden min-h-11 items-center rounded-full border border-border px-3.5 text-sm font-medium text-text transition hover:border-accent/50 hover:text-accent aria-[current=true]:border-accent aria-[current=true]:bg-accent aria-[current=true]:text-bg sm:inline-flex"
-      >
-        Contact
-      </a>
       <ThemeToggle />
     </div>
   </div>
@@ -62,7 +55,12 @@ const links = [
     );
 
   if (targets.length > 0) {
-    const offset = 96;
+    // Must be at least the sections' scroll-mt (112px), otherwise a section
+    // scrolled into view via its anchor never becomes the active one.
+    const scrollMargin = Number.parseFloat(
+      getComputedStyle(targets[0].section).scrollMarginTop,
+    );
+    const offset = (Number.isFinite(scrollMargin) ? scrollMargin : 112) + 8;
     let frame = 0;
 
     const update = () => {

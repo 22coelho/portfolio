@@ -99,14 +99,9 @@ const person = {
         const media = window.matchMedia("(prefers-color-scheme: dark)");
         const meta = document.querySelector('meta[name="theme-color"]');
 
-        const readChoice = () => {
-          try {
-            const stored = localStorage.getItem("theme");
-            return stored === "light" || stored === "dark" ? stored : null;
-          } catch {
-            return null;
-          }
-        };
+        // Each visit starts from the browser preference; the toggle only
+        // overrides it for the lifetime of this page.
+        let manual = false;
 
         const apply = (theme) => {
           root.dataset.theme = theme;
@@ -116,28 +111,37 @@ const person = {
               theme === "dark" ? "#16100b" : "#f4ecdf",
             );
           }
-        };
-
-        const followSystem = () => {
-          apply(media.matches ? "dark" : "light");
           document
             .querySelector("[data-theme-toggle]")
             ?.setAttribute(
               "aria-label",
-              media.matches ? "Switch to light theme" : "Switch to dark theme",
+              theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
             );
         };
 
-        const choice = readChoice();
-        if (choice) {
-          apply(choice);
-        } else {
-          followSystem();
-        }
+        apply(media.matches ? "dark" : "light");
 
         media.addEventListener("change", () => {
-          if (!readChoice()) followSystem();
+          if (!manual) apply(media.matches ? "dark" : "light");
         });
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          if (!target.closest("[data-theme-toggle]")) return;
+
+          manual = true;
+          apply(root.dataset.theme === "dark" ? "light" : "dark");
+        });
+
+        // The toggle lives in the body, so its label can only be synced
+        // once the DOM is ready.
+        const syncToggle = () => apply(root.dataset.theme === "dark" ? "dark" : "light");
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", syncToggle, { once: true });
+        } else {
+          syncToggle();
+        }
       })();
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />

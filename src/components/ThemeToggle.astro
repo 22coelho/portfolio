@@ -1,8 +1,8 @@
 <button
   type="button"
   data-theme-toggle
-  class="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface/50 text-muted transition hover:border-accent/40 hover:text-accent"
-  aria-label="Switch to light theme"
+  class="flex h-11 w-11 items-center justify-center rounded-lg text-muted transition hover:text-accent"
+  aria-label="Switch to dark theme"
 >
   <svg
     data-icon="sun"
@@ -12,6 +12,7 @@
     stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
+    class="h-5 w-5"
     aria-hidden="true"
   >
     <circle cx="12" cy="12" r="4"></circle>
@@ -27,49 +28,9 @@
     stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
+    class="h-5 w-5"
     aria-hidden="true"
   >
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
   </svg>
 </button>
-
-<script>
-  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-  const root = document.documentElement;
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-
-  if (button) {
-    const meta = document.querySelector('meta[name="theme-color"]');
-
-    const current = () =>
-      root.dataset.theme === "light" || root.dataset.theme === "dark"
-        ? root.dataset.theme
-        : media.matches
-          ? "dark"
-          : "light";
-
-    const update = () => {
-      const isDark = current() === "dark";
-      button.setAttribute(
-        "aria-label",
-        isDark ? "Switch to light theme" : "Switch to dark theme",
-      );
-      if (meta) {
-        meta.setAttribute("content", isDark ? "#16100b" : "#f4ecdf");
-      }
-    };
-
-    update();
-
-    button.addEventListener("click", () => {
-      const next = current() === "light" ? "dark" : "light";
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem("theme", next);
-      } catch {
-        // Ignore storage failures (for example, private browsing).
-      }
-      update();
-    });
-  }
-</script>
