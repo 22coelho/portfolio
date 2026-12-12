@@ -10,6 +10,7 @@ export type Product = {
   summary: string;
   highlights: string[];
   tech: string[];
+  url?: string;
 };
 
 export type Experience = {
@@ -69,6 +70,7 @@ export const experience: Experience[] = [
           "Routines is a feature of BMW Group's IPA (Intelligent Personal Assistant) that lets drivers automate combinations of vehicle functions for recurring situations.",
         highlights: [],
         tech: ["Kotlin", "Compose"],
+        url: "https://www.youtube.com/watch?v=6rRF-qf0uxo",
       },
       {
         name: "Automated Window",

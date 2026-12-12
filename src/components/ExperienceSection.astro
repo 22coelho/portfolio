@@ -43,52 +43,88 @@ const jobs = experience.map((job) => ({
                   job.single ? "block" : "grid gap-3 md:grid-cols-2",
                 ]}
               >
-                {job.products.map((product) => (
-                  <div class="rounded-xl border border-border/80 bg-surface/40 p-4 sm:p-5">
-                    <div
+                {job.products.map((product) => {
+                  const Card = product.url ? "a" : "div";
+
+                  return (
+                    <Card
                       class:list={[
-                        "flex flex-col gap-4",
-                        job.single &&
-                          "lg:flex-row lg:items-start lg:justify-between lg:gap-8",
+                        "block rounded-xl border border-border/80 bg-surface/40 p-4 sm:p-5",
+                        product.url &&
+                          "group transition hover:border-accent/40 hover:bg-surface/60 focus-visible:border-accent/40 focus-visible:bg-surface/60",
                       ]}
+                      {...(product.url
+                        ? {
+                            href: product.url,
+                            target: "_blank",
+                            rel: "noreferrer",
+                          }
+                        : {})}
                     >
-                      <div class="min-w-0">
-                        <p class="text-sm font-medium text-text">
-                          {product.name}
-                        </p>
-                        <p class="mt-2 max-w-[30rem] text-sm leading-relaxed text-muted">
-                          {product.summary}
-                        </p>
-
-                        {product.highlights.length > 0 && (
-                          <ul class="mt-4 max-w-[30rem] space-y-2.5">
-                            {product.highlights.map((highlight) => (
-                              <li class="flex gap-3 text-sm leading-relaxed text-muted">
-                                <span
-                                  class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
-                                  aria-hidden="true"
-                                />
-                                <span>{highlight}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-
                       <div
                         class:list={[
-                          "flex flex-wrap gap-2",
+                          "flex flex-col gap-4",
                           job.single &&
-                            "lg:max-w-[9rem] lg:shrink-0 lg:justify-end",
+                            "lg:flex-row lg:items-start lg:justify-between lg:gap-8",
                         ]}
                       >
-                        {product.tech.map((tech) => (
-                          <TechTag label={tech} />
-                        ))}
+                        <div class="min-w-0">
+                          <p class="flex items-start gap-1.5 text-sm font-medium text-text">
+                            <span>{product.name}</span>
+                            {product.url && (
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="mt-1 h-3.5 w-3.5 shrink-0 text-muted transition group-hover:text-accent"
+                                aria-hidden="true"
+                              >
+                                <path d="M7 17 17 7M7 7h10v10" />
+                              </svg>
+                            )}
+                            {product.url && (
+                              <span class="sr-only">
+                                (opens in a new tab)
+                              </span>
+                            )}
+                          </p>
+                          <p class="mt-2 max-w-[30rem] text-sm leading-relaxed text-muted">
+                            {product.summary}
+                          </p>
+
+                          {product.highlights.length > 0 && (
+                            <ul class="mt-4 max-w-[30rem] space-y-2.5">
+                              {product.highlights.map((highlight) => (
+                                <li class="flex gap-3 text-sm leading-relaxed text-muted">
+                                  <span
+                                    class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                                    aria-hidden="true"
+                                  />
+                                  <span>{highlight}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+
+                        <div
+                          class:list={[
+                            "flex flex-wrap gap-2",
+                            job.single &&
+                              "lg:max-w-[9rem] lg:shrink-0 lg:justify-end",
+                          ]}
+                        >
+                          {product.tech.map((tech) => (
+                            <TechTag label={tech} />
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                ))}
+                    </Card>
+                  );
+                })}
               </div>
 
               {job.media && <MediaEmbed media={job.media} />}

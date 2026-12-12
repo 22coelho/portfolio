@@ -21,8 +21,8 @@ All CV content lives in [`src/data/cv.ts`](src/data/cv.ts). The page is composed
 from the components in `src/components/`.
 
 - `profile` — name, intro, current focus, and social links.
-- `experience` — jobs, product descriptions, highlights, tech tags, and optional
-  media.
+- `experience` — jobs, product descriptions, highlights, tech tags, optional
+  product links, and optional media.
 - `education` — degree and certifications.
 - `projects` — personal projects.
 
