@@ -145,6 +145,14 @@ export const education = {
 
 export const projects: Project[] = [
   {
+    name: "Boss Audio",
+    label: "Personal project",
+    description:
+      "Menu-bar macOS mixer in Swift and SwiftUI that gives every app its own volume and mute, built on Core Audio process taps — no driver or virtual output device — with live level meters and a tested real-time DSP path.",
+    tech: ["Swift", "SwiftUI", "Core Audio"],
+    url: "https://github.com/22coelho/boss-audio",
+  },
+  {
     name: "Unbounded",
     label: "Personal project",
     description:
