@@ -91,20 +91,21 @@ body::before {
   display: none;
 }
 
+/* The icon shows the active theme; the label announces the action. */
 [data-theme-toggle] [data-icon="sun"] {
-  display: none;
+  display: block;
 }
 
 [data-theme-toggle] [data-icon="moon"] {
-  display: block;
+  display: none;
 }
 
 [data-theme="dark"] [data-theme-toggle] [data-icon="sun"] {
-  display: block;
+  display: none;
 }
 
 [data-theme="dark"] [data-theme-toggle] [data-icon="moon"] {
-  display: none;
+  display: block;
 }
 
 /* Print / Save as PDF: flatten to ink on paper and keep entries intact. */

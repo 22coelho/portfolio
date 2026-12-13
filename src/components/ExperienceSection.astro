@@ -7,6 +7,7 @@ import MediaEmbed from "./MediaEmbed.astro";
 const jobs = experience.map((job) => ({
   ...job,
   single: job.products.length === 1,
+  current: job.end === null,
 }));
 ---
 
@@ -20,7 +21,12 @@ const jobs = experience.map((job) => ({
     <ol class="border-t border-border">
       {
         jobs.map((job) => (
-          <li class="grid gap-x-8 gap-y-3 border-b border-border py-9 lg:grid-cols-[9.5rem_minmax(0,1fr)] lg:gap-x-10">
+          <li
+            class:list={[
+              "grid gap-x-8 gap-y-3 border-b border-border lg:grid-cols-[9.5rem_minmax(0,1fr)] lg:gap-x-10",
+              job.current ? "py-10" : "py-8",
+            ]}
+          >
             <div class="lg:pt-1">
               <p class="font-mono text-xs whitespace-nowrap text-muted">
                 <time datetime={job.start}>{formatMonth(job.start)}</time>
@@ -28,18 +34,40 @@ const jobs = experience.map((job) => ({
                 {job.end ? (
                   <time datetime={job.end}>{formatMonth(job.end)}</time>
                 ) : (
-                  <span>Present</span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span
+                      class="h-1.5 w-1.5 rounded-full bg-accent"
+                      aria-hidden="true"
+                    />
+                    Present
+                  </span>
                 )}
               </p>
             </div>
 
             <div class="min-w-0">
-              <h3 class="text-xl font-semibold tracking-tight">{job.company}</h3>
-              <p class="mt-0.5 text-sm font-medium text-accent">{job.role}</p>
+              <h3
+                class:list={[
+                  "tracking-tight",
+                  job.current
+                    ? "text-2xl font-semibold text-text"
+                    : "text-lg font-medium text-text/80",
+                ]}
+              >
+                {job.company}
+              </h3>
+              <p
+                class:list={[
+                  "mt-0.5 text-sm",
+                  job.current ? "font-medium text-accent" : "text-muted",
+                ]}
+              >
+                {job.role}
+              </p>
 
               <div
                 class:list={[
-                  "mt-5",
+                  job.current ? "mt-5" : "mt-4",
                   job.single ? "block" : "grid gap-3 md:grid-cols-2",
                 ]}
               >
@@ -49,7 +77,10 @@ const jobs = experience.map((job) => ({
                   return (
                     <Card
                       class:list={[
-                        "block rounded-xl border border-border/80 bg-surface/40 p-4 sm:p-5",
+                        "block rounded-xl border p-4 sm:p-5",
+                        job.current
+                          ? "border-border bg-surface/50"
+                          : "border-border/60 bg-surface/25",
                         product.url &&
                           "group transition hover:border-accent/40 hover:bg-surface/60 focus-visible:border-accent/40 focus-visible:bg-surface/60",
                       ]}
@@ -94,7 +125,10 @@ const jobs = experience.map((job) => ({
                               {product.highlights.map((highlight) => (
                                 <li class="flex gap-3 text-sm leading-relaxed text-muted">
                                   <span
-                                    class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                                    class:list={[
+                                      "mt-[0.55rem] h-1 w-1 shrink-0 rounded-full",
+                                      job.current ? "bg-accent" : "bg-muted/50",
+                                    ]}
                                     aria-hidden="true"
                                   />
                                   <span>{highlight}</span>

@@ -83,8 +83,9 @@ Rules:
 - Maintain the existing focus-visible outline: 2px accent, 3px offset.
 - External links announce that they open in a new tab.
 - Keep the skip link and the `aria-current` state on the active nav item.
-- Theme toggle announces the next action and relies on the browser preference
-  by default.
+- The theme toggle shows the active theme's icon (sun in light, moon in dark)
+  and announces the next action. It relies on the browser preference by
+  default.
 - Body copy and muted metadata must keep at least 4.5:1 contrast in both themes.
 
 ## Print
