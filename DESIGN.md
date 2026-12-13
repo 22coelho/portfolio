@@ -50,12 +50,16 @@ Rules:
 ## Layout
 
 - Page container: `max-w-6xl` with `px-6`.
-- Sticky header: name wordmark on desktop, anchor navigation, theme toggle.
+- Sticky header: anchor navigation and the theme toggle.
 - Experience entries use a date rail + content column on `lg`, separated by
   hairline rules rather than boxes around each job.
 - Product cards share one internal layout at every breakpoint: name, summary,
   highlights, then left-aligned tech tags. Multi-product jobs sit in a
   two-column grid; single-product jobs use the full content width.
+- Recency sets emphasis: the current role uses a 24px company name, an accent
+  role line, filled cards, accent bullets, and a "Present" dot. Older roles
+  step down to an 18px medium name, a muted role line, lighter cards, and
+  muted bullets.
 - Sections are separated by `border-t` rules with generous vertical padding.
 
 ## Components
@@ -63,9 +67,10 @@ Rules:
 - **Buttons:** fully rounded. Primary uses `bg-accent` with `text-bg`; secondary
   uses a border and surface fill. Minimum height 44px.
 - **Tech tags:** mono, 12px, rounded-full, hairline border, muted text.
-- **Cards:** rounded-xl, `border-border/80`, `bg-surface/40`. Hover adds a
-  slightly stronger surface and accent-tinted border. Whole card is clickable
-  when the product has a link.
+- **Cards:** rounded-xl with a hairline border. The current role uses
+  `border-border` and `bg-surface/50`; older roles use `border-border/60` and
+  `bg-surface/25`. Hover adds a slightly stronger surface and accent-tinted
+  border. Whole card is clickable when the product has a link.
 - **Eyebrows:** mono, uppercase, wide tracking, accent or muted.
 - **Nav underline:** a single 1px accent bar slides between items in 300ms. Do
   not animate a separate underline per link.
